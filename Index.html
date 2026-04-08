@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Welcome Accordion Activity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand colours:
+       #1f2a52, #00bec7, #d2f0f0, #8fa1a6, #aed9d9
+    */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #1f2a52;
+    }
+
+    .activity-card {
+      width: 100%;
+      height: 800px;
+      margin: 0 auto;
+      background-color: #efefef;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px -5px rgba(31, 42, 82, 0.12);
+      overflow: hidden;
+      border: 1px solid #aed9d9;
+    }
+
+    .header-bar {
+      background-color: #1f2a52;
+      padding: 1.25rem 1.5rem;
+      color: #ffffff;
+      border-bottom: 4px solid #00bec7;
+    }
+
+    .header-bar h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .header-bar p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #d2f0f0;
+    }
+
+    .content-area {
+      padding: 1.5rem;
+      height: calc(100% - 110px);
+      overflow-y: auto;
+    }
+
+    .intro {
+      margin: 0 0 1rem;
+      color: #1f2a52;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .accordion-item {
+      margin-bottom: 1rem;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #aed9d9;
+      background-color: #ffffff;
+    }
+
+    .accordion-header {
+      background-color: #d2f0f0;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      gap: 1rem;
+    }
+
+    .accordion-header:hover {
+      background-color: #c4e8e8;
+    }
+
+    .accordion-header.active {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d2f0f0;
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .step-pill {
+      background-color: #1f2a52;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .accordion-title {
+      font-weight: 700;
+      color: #1f2a52;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .accordion-icon {
+      color: #00bec7;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-header.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background-color: #ffffff;
+    }
+
+    .accordion-inner {
+      padding: 1.25rem 1.3rem;
+      color: #31404a;
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .section-heading {
+      color: #00bec7;
+      font-weight: 700;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .detail-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .detail-list li {
+      position: relative;
+      padding-left: 1.3rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .detail-list li::before {
+      content: "•";
+      color: #00bec7;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .why-box {
+      margin-top: 0.75rem;
+      padding: 0.8rem 0.9rem;
+      background: #f5fbfb;
+      border-left: 4px solid #00bec7;
+      border-radius: 0.5rem;
+      color: #1f2a52;
+    }
+
+    .footer-note {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #cfd8dc;
+      color: #596a70;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .activity-card {
+        width: 100%;
+        height: 800px;
+      }
+
+      .content-area {
+        height: calc(100% - 110px);
+      }
+
+      .accordion-title-wrap {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="activity-card">
+    <div class="header-bar">
+      <h1>Welcoming a Customer into the Store</h1>
+      <p>Interactive learning activity for a new customer service officer. Open each section to review the first three steps.</p>
+    </div>
+
+    <div class="content-area">
+      <p class="intro">Use this activity to learn a clear and professional way to welcome customers. Each step explains what to do and why it matters.</p>
+
+      <div class="accordion-item">
+        <div class="accordion-header active" onclick="toggleAccordion(this)">
+          <div class="accordion-title-wrap">
+            <span class="step-pill">Step 1</span>
+            <span class="accordion-title">Acknowledge the customer promptly</span>
+          </div>
+          <svg class="accordion-icon" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="accordion-content" style="max-height: 260px;">
+          <div class="accordion-inner">
+            <p>Make eye contact, smile, and greet the customer within the first few seconds of them entering the store.</p>
+            <span class="section-heading">What to do:</span>
+            <ul class="detail-list">
+              <li>Use a clear and friendly greeting such as <strong>“Good morning. Welcome in.”</strong></li>
+              <li>Face the customer with open body language.</li>
+              <li>Keep your tone calm, warm, and professional.</li>
+            </ul>
+            <div class="why-box"><strong>Why this matters:</strong> A prompt welcome helps the customer feel noticed and comfortable.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-title-wrap">
+            <span class="step-pill">Step 2</span>
+            <span class="accordion-title">Offer help in a simple, polite way</span>
+          </div>
+          <svg class="accordion-icon" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-inner">
+            <p>Ask an open question so the customer can explain what they need.</p>
+            <span class="section-heading">What to do:</span>
+            <ul class="detail-list">
+              <li>Try <strong>“How can I help you today?”</strong> or <strong>“What brings you in today?”</strong></li>
+              <li>Avoid speaking too quickly or using too much jargon.</li>
+              <li>Give the customer a moment to respond without interrupting.</li>
+            </ul>
+            <div class="why-box"><strong>Why this matters:</strong> A simple question starts the conversation and shows you are ready to assist.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-title-wrap">
+            <span class="step-pill">Step 3</span>
+            <span class="accordion-title">Listen carefully and guide the next step</span>
+          </div>
+          <svg class="accordion-icon" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-inner">
+            <p>Listen to the customer’s request, then explain what will happen next.</p>
+            <span class="section-heading">What to do:</span>
+            <ul class="detail-list">
+              <li>Nod or use brief responses to show you are listening.</li>
+              <li>Repeat key details if needed to confirm your understanding.</li>
+              <li>Guide the customer by saying what you will do next, such as <strong>“I can show you where that is”</strong> or <strong>“I will check that for you now.”</strong></li>
+            </ul>
+            <div class="why-box"><strong>Why this matters:</strong> Careful listening builds trust and helps the interaction move smoothly.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-note">Tip: Open one section at a time to keep the learning focused.</p>
+    </div>
+  </div>
+
+  <script>
+    function toggleAccordion(header) {
+      const content = header.nextElementSibling;
+      const allItems = document.querySelectorAll('.accordion-content');
+      const allHeaders = document.querySelectorAll('.accordion-header');
+
+      if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+        content.style.maxHeight = '0px';
+        header.classList.remove('active');
+      } else {
+        allItems.forEach(item => item.style.maxHeight = '0px');
+        allHeaders.forEach(h => h.classList.remove('active'));
+        content.style.maxHeight = content.scrollHeight + 'px';
+        header.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
